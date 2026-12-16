@@ -48,12 +48,29 @@ const documentSchema = new mongoose.Schema({
         enum: [
             "UPLOADING",
             "UPLOADED",
+            "UPLOAD_ABORTING",
             "PROCESSING",
             "COMPLETED",
-            "FAILED"
+            "UPLOAD_FAILED"
         ],
         default: "UPLOADING",
         required: true
+    },
+
+    cleanupStatus: {
+        type: String,
+        enum: [ "NOT_REQUIRED", "PENDING", "IN_PROGRESS", "COMPLETED"],
+        default: "NOT_REQUIRED"
+    },
+
+    cleanupStartedAt: {
+        type: Date,
+        default: null
+    },
+
+    cleanupToken: {
+        type: String,
+        default: null
     },
 
     uploadHeartbeat: {

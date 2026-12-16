@@ -31,7 +31,7 @@ const createFileStorage = async (extension) => {
             throw new Error("Write stream has already been created")
         }
 
-        writeStream = fs.createWriteStream(tempFilePath, {
+        const writeStream = fs.createWriteStream(tempFilePath, {
             flags: "wx"
         })
 

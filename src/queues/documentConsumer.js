@@ -6,6 +6,8 @@ const processDocument = require("../worker/documentWorker");
 const startDocumentConsumer = async () => {
     const channel = await getConsumerChannel();
 
+    await channel.prefetch(1)
+
     await channel.consume(
         DOCUMENT_QUEUE,
         async (message) => {
